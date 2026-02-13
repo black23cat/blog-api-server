@@ -28,8 +28,43 @@ async function user(req, res, next) {
   })(req, res, next);
 }
 
+async function writeComment(req, res, next) {
+  try {
+    const { postId, username } = req.params;
+    const { comment } = req.body;
+    await queries.postComment(postId, username, comment);
+    return res.status(201).json(201);
+  } catch (error) {
+    next(error);
+  }
+}
+
+async function editComment(req, res, next) {
+  try {
+    const { commentId } = req.params;
+    const value = req.body['edit-comment'];
+    const updated = await queries.updateComment(commentId, value);
+    return res.status(201).json(201);
+  } catch (error) {
+    next(error);
+  }
+}
+
+async function deleteComment(req, res, next) {
+  try {
+    const { commentId } = req.params;
+    await queries.deleteComment(commentId);
+    return res.status(204).json(204);
+  } catch (error) {
+    next(error);
+  }
+}
+
 module.exports = {
   getAllPosts,
   post,
   user,
+  writeComment,
+  editComment,
+  deleteComment,
 };

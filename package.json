@@ -1,5 +1,5 @@
 {
-  "name": "file-uploader",
+  "name": "blog-api-server",
   "version": "1.0.0",
   "main": "index.js",
   "type": "commonjs",
