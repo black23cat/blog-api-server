@@ -5,6 +5,7 @@ const signUpRouter = require('./router/signUpRouter');
 const loginRouter = require('./router/loginRouter');
 const postRouter = require('./router/postRouter');
 const userRouter = require('./router/userRouter');
+const adminRouter = require('./router/adminRouter');
 
 require('dotenv').config();
 require('./config/passport-local');
@@ -29,6 +30,7 @@ app.get('/', (req, res) => {
 app.use('/api/sign-up', signUpRouter);
 app.use('/api/login', loginRouter);
 app.use('/api/post', postRouter);
+app.use('/api/admin', adminRouter);
 app.use('/user', userRouter);
 
 // Express error catch

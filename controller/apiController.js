@@ -1,9 +1,9 @@
 const queries = require('../lib/queries');
 const passport = require('passport');
 
-async function getAllPosts(req, res, next) {
+async function publishedPost(req, res, next) {
   try {
-    const posts = await queries.getPosts();
+    const posts = await queries.getPublishedPosts();
     return res.json(posts);
   } catch (err) {
     return next(err);
@@ -44,7 +44,7 @@ async function editComment(req, res, next) {
     const { commentId } = req.params;
     const value = req.body['edit-comment'];
     const updated = await queries.updateComment(commentId, value);
-    return res.status(201).json(201);
+    return res.status(201).end();
   } catch (error) {
     next(error);
   }
@@ -61,7 +61,7 @@ async function deleteComment(req, res, next) {
 }
 
 module.exports = {
-  getAllPosts,
+  publishedPost,
   post,
   user,
   writeComment,
